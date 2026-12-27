@@ -1,0 +1,24 @@
+{
+  "name": "osuengine-chat",
+  "version": "0.1.0",
+  "description": "osu!engine's bot for osu!'s own chat: map recommendations by private message over Bancho IRC.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "repository": { "type": "git", "url": "git+https://github.com/jacc/osuengine-chat.git" },
+  "homepage": "https://osuengine.com",
+  "exports": "./src/index.ts",
+  "files": ["src"],
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc",
+    "try": "node examples/terminal.ts",
+    "start": "node examples/bot.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  },
+  "packageManager": "pnpm@10.26.2"
+}
