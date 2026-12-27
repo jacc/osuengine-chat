@@ -37,12 +37,19 @@ function fake() {
 const idOf = (reply: string) => Number(reply.match(/beatmaps\/(\d+)/)?.[1]);
 
 test("!r: a list word and mods, and the last map goes along", async () => {
-  assert.deepEqual(recommendArgs("farm hd"), { list: "farm", mods: "hd" });
-  assert.deepEqual(recommendArgs("HR fresh"), { list: "new", mods: "HR" });
+  assert.deepEqual(recommendArgs("farm hd"), { list: "farm", mods: "hd", filters: {} });
+  assert.deepEqual(recommendArgs("HR fresh"), { list: "new", mods: "HR", filters: {} });
+  assert.deepEqual(recommendArgs("push bpm > 200 hd dt"), { list: "push", mods: "hd dt", filters: { bpm: { min: 201 } } });
   const { asked, say } = fake();
   await say("!r");
   await say("!r push hddt");
-  assert.deepEqual(asked, [{ list: "best", mods: "", previous: null }, { list: "push", mods: "hddt", previous: 1 }]);
+  await say("!r 6-7*");
+  assert.deepEqual(asked, [
+    { list: "best", mods: "", filters: {}, previous: null },
+    { list: "push", mods: "hddt", filters: {}, previous: 1 },
+    { list: "best", mods: "", filters: { stars: { min: 6, max: 7 } }, previous: 1 },
+  ]);
+  await assert.rejects(say("!r pp>300"), (e) => e instanceof ChatError && !e.message.includes("300"));
 });
 
 test("!with: the last map, on the mods named", async () => {

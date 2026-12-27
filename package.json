@@ -1,6 +1,6 @@
 {
   "name": "osuengine-chat",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "osu!engine's bot for osu!'s own chat: map recommendations by private message over Bancho IRC.",
   "license": "MIT",
   "type": "module",

@@ -9,13 +9,29 @@ link: it goes by your osu! name.
 
 | Message | Answer |
 |---|---|
-| `!r [list] [mods]` | A map to play: length, BPM, what an FC is worth to you, your odds of an FC and a pass, why it was picked, a download link. Lists: `farm`, `push`, `quick`, `new`, `proven` |
+| `!r [list] [mods] [filters]` | A map to play: length, BPM, what an FC is worth to you, your odds of an FC and a pass, why it was picked, a download link. Lists: `farm`, `push`, `quick`, `new`, `proven`. [Filters](#filters): `bpm>200`, `6-7*` |
 | `/np` | The map you're on: pp at 95, 98, 99 and 100% and at your own accuracy, what an FC adds, your odds |
 | `!with <mods>` | The last map again, on those mods: `!with HDDT` |
 | `!like [map]` | A map that plays like that one (or like the last one). Again for the next closest |
 | `!help` | The commands, and a link to your page on the site |
 
 `!rec`, `!w`, `!l` and `!h` work too. osu!standard only.
+
+## Filters
+
+`!r` takes any number of them, in any order: `!r farm dt bpm>200 stars<=6.5 length<2:00`.
+
+| Fact | Also | Example |
+|---|---|---|
+| `stars` | `star`, `sr` | `stars<6.5`, or short: `6*`, `6-7*` |
+| `bpm` | | `bpm>=180 bpm<=200`, or short: `180bpm`, `180-200bpm` |
+| `length` | `len`, `time`, `drain` | `length<2:00`, `length<2m`, `length<120` |
+| `ar`, `od`, `cs` | | `ar=9-9.5` |
+
+- `<`, `<=`, `>`, `>=` and `=` (or `:`), and `=` takes a range.
+- All of them count the mods: with DT, `bpm>200` is the sped-up BPM. Stars and length are the ones in the reply.
+- `=` goes by the digits typed: `stars=6` is 6.00 to 6.99, `ar=9` is 9.00 to 9.09. `length=2:00` is within 10 seconds.
+- A length without a unit is in seconds, or in minutes when it's under 10.
 
 ## What's in here, and what isn't
 
@@ -74,6 +90,7 @@ inside `node_modules`.
 | `src/client.ts` | Bancho IRC: login, PING, paced sends, reconnects |
 | `src/parse.ts` | IRC lines, commands, `/np` as stable and lazer write it |
 | `src/commands.ts` | The commands, and what each player last saw |
+| `src/filters.ts` | `!r`'s filters: read, and checked against a map |
 | `src/replies.ts` | The replies' text |
 | `src/bot.ts` | All of it together: cooldowns, the slow-answer line, errors |
 | `src/backend.ts` | What a backend provides |

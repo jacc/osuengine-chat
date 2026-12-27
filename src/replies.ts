@@ -61,7 +61,7 @@ export function mapLine({ map, gain, accuracies }: MapReport): string {
 /** `!help`. `page` is a link to the player's own page, if there is one. */
 export const helpLine = (page: string | null) =>
   [
-    "!r [mods] for a map to play",
+    "!r [mods] [filters] for a map to play, like !r hd bpm>200 stars<6.5",
     "/np for your pp and odds on a map, then !with HDDT for other mods",
     "!like [map] for one that plays like it",
     ...(page ? [chatLink(page, "All your picks")] : []),

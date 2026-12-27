@@ -1,9 +1,10 @@
 /**
- * The commands, answered as one line each: `!r [list] [mods]` (a map to play), `/np` (a map against the sender),
- * `!with <mods>` (the last map on other mods), `!like [map]` (the closest map to one, the next closest each time) and
- * `!help`. What each sender last saw is kept in memory only.
+ * The commands, answered as one line each: `!r [list] [mods] [filters]` (a map to play), `/np` (a map against the
+ * sender), `!with <mods>` (the last map on other mods), `!like [map]` (the closest map to one, the next closest each
+ * time) and `!help`. What each sender last saw is kept in memory only.
  */
 import { type Asker, type Backend, ChatError, type ListName, type MapReport, type Pick } from "./backend.ts";
+import { type Filters, readFilters } from "./filters.ts";
 import { beatmapIdFrom, type Message } from "./parse.ts";
 import { helpLine, mapLine, pickLine } from "./replies.ts";
 
@@ -109,14 +110,15 @@ export class Commands {
   }
 }
 
-/** `farm hd` → the list, and the rest as mods. */
-export function recommendArgs(args: string): { list: ListName; mods: string } {
+/** `farm hd bpm>200` → the list, the filters, and the rest as mods. */
+export function recommendArgs(args: string): { list: ListName; mods: string; filters: Filters } {
   let list: ListName = "best";
   const mods: string[] = [];
-  for (const word of args.split(/\s+/).filter(Boolean)) {
+  const { filters, rest } = readFilters(args);
+  for (const word of rest) {
     const w = word.toLowerCase();
     if (Object.hasOwn(LIST_WORDS, w)) list = LIST_WORDS[w];
     else mods.push(word);
   }
-  return { list, mods: mods.join(" ") };
+  return { list, mods: mods.join(" "), filters };
 }

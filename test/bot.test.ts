@@ -127,7 +127,7 @@ test("the bot answers a command once, leaves chat alone, and reports what it did
 test("a slow answer is announced once, a quick one isn't", async (t) => {
   const slow = async () => {
     await new Promise((r) => setTimeout(r, 150));
-    return demo.recommend({ nick: "p", notes: {} }, { list: "best", mods: "", previous: null });
+    return demo.recommend({ nick: "p", notes: {} }, { list: "best", mods: "", filters: {}, previous: null });
   };
   const { b, answered, ask } = await running(t, { recommend: slow }, { noticeMs: 40 });
   ask("!help", "quick");

@@ -1,5 +1,5 @@
 /** A backend with three maps and made-up figures, to try the bot with. A real one works them out for each player. */
-import { type Backend, ChatError, type Gain, type MapInfo } from "../src/index.ts";
+import { type Backend, ChatError, fits, type Gain, type MapInfo } from "../src/index.ts";
 
 const MAPS: Omit<MapInfo, "mods">[] = [
   { id: 129891, setId: 39804, artist: "xi", title: "FREEDOM DiVE", version: "FOUR DIMENSIONS", stars: 7.07, length: 263, bpm: 222 },
@@ -20,8 +20,10 @@ export const demo: Backend = {
     if (mods && !/^(HD|HR|DT|EZ|NM)+$/.test(mods)) throw new ChatError("The demo knows HD, HR, DT and EZ.");
     return mods || null;
   },
-  async recommend(_who, { mods, previous }) {
-    const left = MAPS.filter((m) => m.id !== previous);
+  async recommend(_who, { mods, filters, previous }) {
+    const found = MAPS.filter((m) => fits(filters, m));
+    if (!found.length) throw new ChatError("None of the demo's three maps fit that.");
+    const left = found.length > 1 ? found.filter((m) => m.id !== previous) : found;
     const { id } = left[Math.floor(Math.random() * left.length)];
     return { map: on(id, demo.mods(mods)), gain: GAIN, reason: "Made up for the demo" };
   },

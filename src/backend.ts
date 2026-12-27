@@ -3,6 +3,7 @@
  * writes the replies; a backend decides what to recommend and works out the figures. osu!engine's is its recommendation
  * engine; examples/backend.ts is one with a few made-up maps.
  */
+import type { Filters } from "./filters.ts";
 
 /** The lists `!r` draws from. */
 export type ListName = "best" | "farm" | "push" | "quick" | "new" | "proven";
@@ -74,8 +75,11 @@ export interface Similar {
 export interface Backend {
   /** Mods as typed (`hddt`, `+HD`), as the backend writes them. Null when they name none that matter. */
   mods(text: string): string | null;
-  /** One map to play. `mods` is as typed, empty for the player's usual; `previous` is the last map they saw. */
-  recommend(who: Asker, ask: { list: ListName; mods: string; previous: number | null }): Promise<Pick>;
+  /**
+   * One map to play, in the filters (fits() says whether a map is). `mods` is as typed, empty for the player's usual;
+   * `previous` is the last map they saw.
+   */
+  recommend(who: Asker, ask: { list: ListName; mods: string; filters: Filters; previous: number | null }): Promise<Pick>;
   /** The player's figures on a map. `mods` null is what they play most. */
   map(who: Asker, ask: { beatmapId: number; mods: string | null }): Promise<MapReport>;
   similar(who: Asker, ask: { beatmapId: number; mods: string | null }): Promise<Similar>;
